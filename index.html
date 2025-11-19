@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fiona Cui | Global Technical Recruiter</title>
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #2563eb; /* Royal Blue */
+            --secondary: #0f172a; /* Dark Slate */
+            --bg: #f8fafc;
+            --text: #334155;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; color: var(--text); background: var(--bg); line-height: 1.6; }
+        
+        /* Navigation */
+        nav { background: white; padding: 1rem 5%; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 1000; }
+        .logo { font-weight: 700; font-size: 1.2rem; color: var(--secondary); }
+        .nav-links a { text-decoration: none; color: var(--text); margin-left: 2rem; font-weight: 500; transition: 0.3s; }
+        .nav-links a:hover { color: var(--primary); }
+
+        /* Hero Section */
+        .hero { text-align: center; padding: 4rem 1rem; background: white; }
+        .hero h1 { font-size: 3rem; color: var(--secondary); margin-bottom: 0.5rem; }
+        .hero h2 { font-size: 1.2rem; color: var(--primary); font-weight: 600; margin-bottom: 1.5rem; }
+        .hero p { max-width: 700px; margin: 0 auto 2rem; color: #64748b; }
+        .btn { display: inline-block; background: var(--primary); color: white; padding: 0.8rem 1.5rem; border-radius: 5px; text-decoration: none; font-weight: 600; transition: 0.3s; }
+        .btn:hover { background: #1d4ed8; }
+
+        /* Map Section */
+        .map-container { padding: 2rem 5%; text-align: center; background: #e2e8f0; }
+        .section-title { font-size: 2rem; color: var(--secondary); margin-bottom: 1rem; }
+        #map { height: 550px; width: 100%; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); z-index: 1; }
+        .map-caption { margin-top: 1rem; font-size: 0.9rem; color: #64748b; }
+
+        /* Animation Keyframes for the Line */
+        .leaflet-interactive {
+            stroke-dasharray: 2000;
+            stroke-dashoffset: 2000;
+            animation: drawRoute 8s linear forwards; 
+        }
+        
+        @keyframes drawRoute {
+            to { stroke-dashoffset: 0; }
+        }
+
+        /* Experience Timeline */
+        section { padding: 4rem 5%; max-width: 900px; margin: 0 auto; }
+        .timeline-item { border-left: 3px solid #cbd5e1; padding-left: 2rem; margin-bottom: 3rem; position: relative; }
+        .timeline-item::before { content: ''; width: 16px; height: 16px; background: var(--primary); border-radius: 50%; position: absolute; left: -9.5px; top: 20px; border: 3px solid white; }
+        
+        .timeline-header { display: flex; align-items: center; margin-bottom: 0.5rem; }
+        .company-logo { width: 55px; height: 55px; object-fit: contain; margin-right: 15px; background: white; padding: 5px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        
+        .job-title { font-weight: 700; font-size: 1.2rem; color: var(--secondary); line-height: 1.2; }
+        .company { color: var(--primary); font-weight: 600; font-size: 1rem; }
+        .date-loc { font-size: 0.9rem; color: #94a3b8; margin-bottom: 1rem; display: block; }
+        
+        /* Skills Grid */
+        .skills-grid { display: flex; flex-wrap: wrap; gap: 1rem; }
+        .skill-tag { background: white; padding: 0.5rem 1rem; border-radius: 50px; border: 1px solid #e2e8f0; font-size: 0.9rem; font-weight: 500; transition: 0.2s; }
+        .skill-tag:hover { border-color: var(--primary); color: var(--primary); }
+
+        /* Footer */
+        footer { background: var(--secondary); color: white; text-align: center; padding: 2rem; margin-top: 2rem; }
+        footer a { color: white; text-decoration: underline; }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .nav-links { display: none; }
+            .timeline-header { flex-direction: column; align-items: flex-start; }
+            .company-logo { margin-bottom: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">Fiona Cui</div>
+        <div class="nav-links">
+            <a href="#map">Global Footprint</a>
+            <a href="#experience">Experience</a>
+            <a href="#skills">Skills</a>
+            <a href="mailto:fionacuicareer@gmail.com" class="btn" style="margin-left: 2rem; padding: 0.5rem 1rem; color: white;">Contact Me</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <h1>Fiona Cui</h1>
+        <h2>Global Technical & Science Recruiter</h2>
+        <p>Specializing in AI/ML, LLMs, and Product Engineering hiring across US, Canada, APAC, and EMEA. <br>10+ years of experience building 0→1 recruiting systems for VC-backed startups.</p>
+        <a href="https://www.linkedin.com/in/xiaoju-cui-04001694/" target="_blank" class="btn">View LinkedIn</a>
+    </header>
+
+    <!-- MAP SECTION -->
+    <div class="map-container" id="map-section">
+        <h2 class="section-title">My Global Career Journey 🌎</h2>
+        <p style="margin-bottom: 20px;">Follow the line to see my career progression across 4 continents.</p>
+        <div id="map"></div>
+        <p class="map-caption"> The yellow line animates my path from China → SE Asia → USA → Canada.</p>
+    </div>
+
+    <!-- Experience Section -->
+    <section id="experience">
+        <h2 class="section-title">Professional Experience</h2>
+
+        <!-- Huawei -->
+        <div class="timeline-item">
+            <div class="timeline-header">
+                <img src="https://logo.clearbit.com/huawei.com" alt="Huawei" class="company-logo">
+                <div>
+                    <div class="job-title">Executive Searching Recruiter</div>
+                    <div class="company">Huawei Canada</div>
+                </div>
+            </div>
+            <span class="date-loc">Sep 2025 - Present | 🇨🇦 Vancouver, Canada</span>
+            <p>Designed recruitment strategies for AI research (LLMs, multimodal models). Sourcing from ICCV, NeurIPS, and GitHub.</p>
+        </div>
+
+        <!-- Globetrek -->
+        <div class="timeline-item">
+            <div class="timeline-header">
+                <img src="https://ui-avatars.com/api/?name=Globetrek&background=2563eb&color=fff" alt="Globetrek" class="company-logo">
+                <div>
+                    <div class="job-title">SOHO Headhunter & Founder</div>
+                    <div class="company">Globetrek Talent</div>
+                </div>
+            </div>
+            <span class="date-loc">Mar 2024 - Sep 2025 | 🇺🇸 San Francisco & 🇨🇳 China</span>
+            <p>Leveraged AI tools to source R&D engineers and scientists for SaaS/tech startups across North America and APAC.</p>
+        </div>
+
+        <!-- Cellarity -->
+        <div class="timeline-item">
+            <div class="timeline-header">
+                <img src="https://logo.clearbit.com/cellarity.com" alt="Cellarity" class="company-logo">
+                <div>
+                    <div class="job-title">Talent Acquisition Manager</div>
+                    <div class="company">Cellarity Inc (Flagship Pioneering)</div>
+                </div>
+            </div>
+            <span class="date-loc">Apr 2022 - Mar 2024 | 🇺🇸 Boston, USA</span>
+            <p>Scaled headcount (85→150) for Series B to C growth. Reduced agency dependency by 50% through outbound sourcing.</p>
+        </div>
+
+        <!-- Simcere -->
+        <div class="timeline-item">
+            <div class="timeline-header">
+                <img src="https://logo.clearbit.com/simcere.com" alt="Simcere" class="company-logo">
+                <div>
+                    <div class="job-title">Senior Talent Acquisition Specialist</div>
+                    <div class="company">Simcere Pharmaceutical</div>
+                </div>
+            </div>
+            <span class="date-loc">Nov 2020 - Apr 2022 | 🇺🇸 Boston, USA</span>
+            <p>Drove full-cycle recruitment for 50+ specialized scientific roles. Pioneered sourcing for passive scientific talent.</p>
+        </div>
+
+        <!-- UN -->
+        <div class="timeline-item">
+            <div class="timeline-header">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Flag_of_the_United_Nations.svg" alt="UN" class="company-logo">
+                <div>
+                    <div class="job-title">HR Process Improvement Intern</div>
+                    <div class="company">United Nations Headquarters</div>
+                </div>
+            </div>
+            <span class="date-loc">June 2019 - Aug 2019 | 🇺🇸 New York, USA</span>
+            <p>Applied Lean Six Sigma to streamline HR recruitment processes, cutting processing time by 25%.</p>
+        </div>
+
+        <!-- Tiens -->
+        <div class="timeline-item">
+            <div class="timeline-header">
+                <img src="https://logo.clearbit.com/tiens.com" alt="Tiens" class="company-logo">
+                <div>
+                    <div class="job-title">HR Supervisor (APAC)</div>
+                    <div class="company">Tiens Group</div>
+                </div>
+            </div>
+            <span class="date-loc">2015 - 2018 | 🇮🇩 Jakarta & 🇮🇳 New Delhi</span>
+            <p>Managed HR across 8 countries. Built India/China sales and marketing teams from 0 to 50.</p>
+        </div>
+
+         <!-- Uji Matcha -->
+         <div class="timeline-item">
+            <div class="timeline-header">
+                <img src="https://ui-avatars.com/api/?name=Uji+Matcha&background=10b981&color=fff" alt="Uji" class="company-logo">
+                <div>
+                    <div class="job-title">Co-founder & General Manager</div>
+                    <div class="company">Uji Matcha</div>
+                </div>
+            </div>
+            <span class="date-loc">Jan 2018 - Dec 2020 | 🇮🇩 Jakarta, Indonesia</span>
+            <p>Launched 2 international dessert brands. Achieved #1 rating on Zomato (4.9/5).</p>
+        </div>
+    </section>
+
+    <!-- Education -->
+    <section id="education" style="background: white; max-width: 100%;">
+        <div style="max-width: 900px; margin: 0 auto;">
+            <h2 class="section-title">Education</h2>
+            <div class="timeline-header">
+                <img src="https://upload.wikimedia.org/wikipedia/en/a/a7/Michigan_State_Athletics_logo.svg" class="company-logo" style="border:none;">
+                <div>
+                    <strong>Michigan State University (MSU)</strong><br>
+                    <span class="date-loc" style="margin:0;">🇺🇸 East Lansing | Master of HR & Labor Relations</span>
+                </div>
+            </div>
+            <br>
+            <div class="timeline-header">
+                <img src="https://ui-avatars.com/api/?name=WUST&background=0f172a&color=fff" class="company-logo">
+                <div>
+                    <strong>Wuhan University of Science and Technology</strong><br>
+                    <span class="date-loc" style="margin:0;">🇨🇳 Wuhan | Bachelor of HR Management</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+        <h2 class="section-title">Skills & Tools</h2>
+        <div class="skills-grid">
+            <span class="skill-tag">Greenhouse</span>
+            <span class="skill-tag">Workday</span>
+            <span class="skill-tag">Lever</span>
+            <span class="skill-tag">LinkedIn Recruiter</span>
+            <span class="skill-tag">GitHub Sourcing</span>
+            <span class="skill-tag">Boolean Search</span>
+            <span class="skill-tag">NeurIPS/ICCV Sourcing</span>
+            <span class="skill-tag">Tableau</span>
+            <span class="skill-tag">Mandarin 🇨🇳</span>
+            <span class="skill-tag">English 🇺🇸</span>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>Fiona Cui - Global Technical Recruiter</p>
+        <p>fionacuicareer@gmail.com</p>
+        <br>
+        <a href="https://www.linkedin.com/in/xiaoju-cui-04001694/">Connect on LinkedIn</a>
+    </footer>
+
+    <!-- MAP LOGIC -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        // 1. Initialize map centered on the Pacific to show Asia and US
+        var map = L.map('map').setView([35, 180], 2);
+
+        // 2. Add beautiful map tiles
+        L.tileLayer('https://{s}.basemaps.cartocdn.com/voyager/{z}/{x}/{y}{r}.png', {
+            attribution: '&copy; OpenStreetMap &copy; CARTO',
+            subdomains: 'abcd',
+            maxZoom: 19
+        }).addTo(map);
+
+        // 3. Chronological Career Path (Ordered by Date)
+        var careerPath = [
+            { lat: 30.5928, lng: 114.3055, city: "Wuhan", country: "China", flag: "🇨🇳", title: "WUST (2014)" },
+            { lat: 19.9105, lng: 99.8406, city: "Chiang Rai", country: "Thailand", flag: "🇹🇭", title: "Volunteer (2015)" },
+            { lat: 28.6139, lng: 77.2090, city: "New Delhi", country: "India", flag: "🇮🇳", title: "Tiens Group (2015-17)" },
+            { lat: -6.2088, lng: 106.8456, city: "Jakarta", country: "Indonesia", flag: "🇮🇩", title: "Tiens / Uji Matcha (2018-20)" },
+            { lat: 37.5665, lng: 126.9780, city: "Seoul", country: "South Korea", flag: "🇰🇷", title: "Study Abroad (2019)" },
+            { lat: 40.7128, lng: -74.0060, city: "New York", country: "USA", flag: "🇺🇸", title: "UN Internship (2019)" },
+            { lat: 42.7369, lng: -84.4838, city: "East Lansing", country: "USA", flag: "🇺🇸", title: "MSU Masters (2020)" },
+            { lat: 42.3601, lng: -71.0589, city: "Boston", country: "USA", flag: "🇺🇸", title: "Simcere / Cellarity (2020-24)" },
+            { lat: 37.7749, lng: -122.4194, city: "San Francisco", country: "USA", flag: "🇺🇸", title: "Globetrek Talent (2024-25)" },
+            { lat: 49.2827, lng: -123.1207, city: "Vancouver", country: "Canada", flag: "🇨🇦", title: "Huawei (2025-Now)" }
+        ];
+
+        // 4. Extract coordinates for the route line
+        var latlngs = careerPath.map(function(loc) {
+            return [loc.lat, loc.lng];
+        });
+
+        // 5. Add markers with Flags
+        careerPath.forEach(function(loc) {
+            L.marker([loc.lat, loc.lng]).addTo(map)
+                .bindPopup(`<b>${loc.flag} ${loc.city}, ${loc.country}</b><br>${loc.title}`);
+        });
+
+        // 6. Draw the Animated Line
+        // We create a polyline with a CSS class 'leaflet-interactive' that triggers the animation
+        var polyline = L.polyline(latlngs, {
+            color: '#EAB308', // Gold/Yellow color for high visibility
+            weight: 3,
+            opacity: 0.8,
+            dashArray: '10, 10', // Makes it look like a flight path
+            lineCap: 'round'
+        }).addTo(map);
+
+        // Fit map to show all points
+        map.fitBounds(polyline.getBounds(), { padding: [50, 50] });
+
+    </script>
+
+</body>
+</html>
